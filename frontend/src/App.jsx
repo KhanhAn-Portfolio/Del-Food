@@ -15,6 +15,8 @@ import Cart from './pages/user/Cart/Cart'
 import PlaceOrder from './pages/user/PlaceOrder/PlaceOrder'
 import Verify from './pages/user/Verify/Verify'
 import MyOrders from './pages/user/MyOrders/MyOrders'
+import AboutUs from './pages/user/AboutUs/AboutUs'
+import Feedback from './pages/user/Feedback/Feedback'
 
 // Admin layout components
 import AdminNavbar from './components/admin/Navbar/Navbar'
@@ -57,6 +59,8 @@ const CustomerLayout = ({ showLogin, setShowLogin }) => (
         <Route path='/order' element={<PlaceOrder />} />
         <Route path='/verify' element={<Verify />} />
         <Route path='/myorders' element={<MyOrders />} />
+        <Route path='/about' element={<AboutUs />} />
+        <Route path='/feedback' element={<Feedback />} />
       </Routes>
     </div>
     <Footer />

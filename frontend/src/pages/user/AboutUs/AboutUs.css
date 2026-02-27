@@ -1,0 +1,78 @@
+.about-us {
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.about-hero {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.about-hero h1 {
+    font-size: max(3vw, 32px);
+    font-weight: 700;
+    color: #2c2c2c;
+    margin-bottom: 16px;
+}
+
+.about-hero h1 span {
+    color: tomato;
+}
+
+.about-hero p {
+    font-size: max(1.2vw, 16px);
+    color: #666;
+}
+
+.about-section {
+    margin-bottom: 48px;
+}
+
+.about-section h2 {
+    font-size: max(1.8vw, 22px);
+    font-weight: 600;
+    color: #2c2c2c;
+    margin-bottom: 14px;
+    border-left: 4px solid tomato;
+    padding-left: 12px;
+}
+
+.about-section p {
+    font-size: max(1vw, 15px);
+    color: #555;
+    line-height: 1.8;
+}
+
+.about-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    margin-top: 20px;
+}
+
+.about-card {
+    background: #fff8f6;
+    border: 1px solid #ffd4c8;
+    border-radius: 12px;
+    padding: 28px 24px;
+    text-align: center;
+}
+
+.about-card-icon {
+    font-size: 36px;
+    margin-bottom: 14px;
+}
+
+.about-card h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2c2c2c;
+    margin-bottom: 10px;
+}
+
+.about-card p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.7;
+}
