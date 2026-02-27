@@ -5,9 +5,9 @@ import profile_image from './profile_image.png'
 import upload_area from './upload_area.png'
 
 // Shared assets from main frontend assets
-import logo from '../../../assets/logo.png'
-import parcel_icon from '../../../assets/parcel_icon.png'
-import search_icon from '../../../assets/search_icon.png'
+import logo from '../../assets/logo.png'
+import parcel_icon from '../../assets/parcel_icon.png'
+import search_icon from '../../assets/search_icon.png'
 
 export const assets = {
     logo,
