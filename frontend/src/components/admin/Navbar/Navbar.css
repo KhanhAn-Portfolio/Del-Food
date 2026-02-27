@@ -1,0 +1,15 @@
+.admin-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 4%;
+}
+.admin-navbar .admin-logo-text {
+    font-size: 22px;
+    font-weight: 700;
+    color: tomato;
+    letter-spacing: 1px;
+}
+.admin-navbar .admin-profile {
+    width: 40px;
+}
