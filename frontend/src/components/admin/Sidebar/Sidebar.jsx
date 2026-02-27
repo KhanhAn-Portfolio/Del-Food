@@ -7,17 +7,25 @@ const Sidebar = () => {
   return (
     <div className='admin-sidebar'>
       <div className="admin-sidebar-options">
+        <NavLink to='/' className="admin-sidebar-option">
+          <img src={assets.order_icon} alt="" />
+          <p>Quay lại Trang chủ</p>
+        </NavLink>
         <NavLink to='/admin/add' className="admin-sidebar-option">
           <img src={assets.add_icon} alt="" />
-          <p>Add Items</p>
+          <p>Thêm món ăn</p>
         </NavLink>
         <NavLink to='/admin/list' className="admin-sidebar-option">
           <img src={assets.order_icon} alt="" />
-          <p>List Items</p>
+          <p>Danh sách món ăn</p>
         </NavLink>
         <NavLink to='/admin/orders' className="admin-sidebar-option">
           <img src={assets.order_icon} alt="" />
-          <p>Order</p>
+          <p>Đơn đặt hàng</p>
+        </NavLink>
+        <NavLink to='/admin/users' className="admin-sidebar-option">
+          <img src={assets.add_icon} alt="" />
+          <p>Người dùng</p>
         </NavLink>
       </div>
     </div>

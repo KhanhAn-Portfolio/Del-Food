@@ -8,7 +8,7 @@ const Navbar = ({ setShowLogin }) => {
 
     const [menu, setMenu] = React.useState("home");
 
-    const { getTotalCartAmount, token, setToken } = useContext(StoreContext)
+    const { getTotalCartAmount, token, setToken, logout, userRole } = useContext(StoreContext)
 
     const navigate = useNavigate();
     const location = useLocation();
@@ -37,20 +37,15 @@ const Navbar = ({ setShowLogin }) => {
         }
     }
 
-    const logout = () => {
-        localStorage.removeItem("token");
-        setToken("");
-        navigate("/");
-    }
-
     return (
         <div className='navbar'>
             <Link to='/'><span className='logo-text'>DelFood</span></Link>
             <ul className='navbar-menu'>
-                <Link to='/' onClick={() => setMenu("home")} className={menu === "home" ? "active" : ""}>home</Link>
-                <Link to='/' onClick={(e) => { e.preventDefault(); handleMenuClick("menu", "explore-menu"); }} className={menu === "menu" ? "active" : ""}>menu</Link>
-                <Link to='/about' onClick={() => setMenu("about")} className={menu === "about" ? "active" : ""}>about us</Link>
-                <Link to='/feedback' onClick={() => setMenu("feedback")} className={menu === "feedback" ? "active" : ""}>feedback</Link>
+                <Link to='/' onClick={() => setMenu("home")} className={menu === "home" ? "active" : ""}>trang chủ</Link>
+                <Link to='/' onClick={(e) => { e.preventDefault(); handleMenuClick("menu", "explore-menu"); }} className={menu === "menu" ? "active" : ""}>thực đơn</Link>
+                <Link to='/about' onClick={() => setMenu("about")} className={menu === "about" ? "active" : ""}>về chúng tôi</Link>
+                <Link to='/feedback' onClick={() => setMenu("feedback")} className={menu === "feedback" ? "active" : ""}>góp ý</Link>
+                {userRole === 'admin' && <Link to='/admin' onClick={() => setMenu("admin")} className={menu === "admin" ? "active" : ""}>bảng quản trị</Link>}
             </ul>
             <div className="navbar-right">
                 <div className="navbar-search-icon">
@@ -58,13 +53,15 @@ const Navbar = ({ setShowLogin }) => {
                     <div className={getTotalCartAmount() === 0 ? "" : "dot"}></div>
                 </div>
                 {
-                    !token ? <button onClick={() => setShowLogin(true)}>sign in</button>
+                    !token ? <button onClick={() => setShowLogin(true)}>đăng nhập</button>
                         : <div className='navbar-profile'>
                             <img src={assets.profile_icon} alt="" />
                             <ul className="navbar-profile-dropdown">
-                                <li onClick={() => navigate('/myorders')}><img src={assets.bag_icon} alt="" />Orders</li>
+                                <li onClick={() => navigate('/account')}><img src={assets.profile_icon} alt="" />Tài khoản</li>
                                 <hr />
-                                <li onClick={logout}><img src={assets.logout_icon} alt="" />Logout</li>
+                                <li onClick={() => navigate('/myorders')}><img src={assets.bag_icon} alt="" />Đơn hàng</li>
+                                <hr />
+                                <li onClick={logout}><img src={assets.logout_icon} alt="" />Đăng xuất</li>
                             </ul>
                         </div>
                 }

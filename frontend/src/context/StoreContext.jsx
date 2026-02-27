@@ -9,9 +9,43 @@ export const StoreContextProvider = (props) => {
 
   const [cartItems, setCartItems] = useState({});
   const url = import.meta.env.VITE_API_URL || "http://localhost:4000";
-  const [token, setToken] = useState("");
+  const [token, setToken] = useState(localStorage.getItem("token") || "");
+  const [userRole, setUserRole] = useState(localStorage.getItem("role") || "");
   const [food_list, setFoodList] = useState([])
 
+  // Axios interceptor for handling token expiry
+  useEffect(() => {
+    const interceptor = axios.interceptors.response.use(
+      (response) => response,
+      (error) => {
+        if (error.response && error.response.status === 401) {
+          logout();
+        }
+        return Promise.reject(error);
+      }
+    );
+    return () => axios.interceptors.response.eject(interceptor);
+  }, []);
+
+  const logout = () => {
+    setToken("");
+    setUserRole("");
+    localStorage.removeItem("token");
+    localStorage.removeItem("role");
+    window.location.href = "/";
+  };
+
+  const updateToken = (newToken, role) => {
+    setToken(newToken);
+    setUserRole(role);
+    if (newToken) {
+      localStorage.setItem("token", newToken);
+      localStorage.setItem("role", role);
+    } else {
+      localStorage.removeItem("token");
+      localStorage.removeItem("role");
+    }
+  }
 
   const addToCart = async (itemId) => {
     if (!cartItems[itemId]) {
@@ -21,14 +55,14 @@ export const StoreContextProvider = (props) => {
       setCartItems((prev) => ({ ...prev, [itemId]: prev[itemId] + 1 }));
     }
     if (token) {
-      await axios.post(url + "/api/cart/add", { itemId }, { headers: { token } })
+      await axios.post(url + "/api/cart/add", { itemId }, { headers: { Authorization: `Bearer ${token}` } })
     }
   }
 
   const removeFromCart = async (itemId) => {
     setCartItems((prev) => ({ ...prev, [itemId]: prev[itemId] - 1 }));
     if (token) {
-      await axios.post(url + "/api/cart/remove", { itemId }, { headers: { token } })
+      await axios.post(url + "/api/cart/remove", { itemId }, { headers: { Authorization: `Bearer ${token}` } })
     }
   }
 
@@ -55,16 +89,16 @@ export const StoreContextProvider = (props) => {
     }
   }
   const loadCartData = async (token) => {
-    const response = await axios.post(url + "/api/cart/get", {}, { headers: { token } });
+    const response = await axios.post(url + "/api/cart/get", {}, { headers: { Authorization: `Bearer ${token}` } });
     setCartItems(response.data.cartData || {});
   }
 
   useEffect(() => {
-
     async function loadData() {
       await fetchFoodList();
       if (localStorage.getItem("token")) {
         setToken(localStorage.getItem("token"));
+        setUserRole(localStorage.getItem("role") || "");
         await loadCartData(localStorage.getItem("token"));
       }
     }
@@ -80,8 +114,10 @@ export const StoreContextProvider = (props) => {
     getTotalCartAmount,
     url,
     token,
-    setToken,
-
+    setToken: updateToken,
+    userRole,
+    setUserRole,
+    logout
   };
 
   return (

@@ -5,8 +5,8 @@ import { menu_list } from '../../../assets/assets'
 const ExploreMenu = ({ category, setCategory }) => {
     return (
         <div className='explore-menu' id='explore-menu'>
-            <h1>Explore our Menu</h1>
-            <p className='explore-menu-text'>Discover a wide variety of delicious dishes carefully curated by our expert chefs. From traditional favorites to modern innovations, every meal is prepared with the finest ingredients and served fresh. Browse through our complete menu and find your perfect meal today!</p>
+            <h1>Khám phá thực đơn</h1>
+            <p className='explore-menu-text'>Khám phá đa dạng các món ăn ngon được tuyển chọn kỹ lưỡng bởi các đầu bếp hàng đầu. Từ những món ăn truyền thống đến những sáng tạo hiện đại, mọi bữa ăn đều được chế biến từ những nguyên liệu tốt nhất và phục vụ tươi ngon.</p>
             <div className="explore-menu-list">
                 {menu_list.map((item, index) => {
                 return (

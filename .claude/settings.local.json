@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xcopy D:\\\\Study\\\\Food-Del\\\\backend:*)",
+      "Bash(printf:*)",
+      "Bash(robocopy D:\\\\Study\\\\Food-Del\\\\backend:*)",
+      "Bash(cmd:*)",
+      "Bash(powershell:*)",
+      "Bash(npm install:*)",
+      "Bash(npm ls:*)",
+      "Bash(git init:*)",
+      "Bash(rm:*)",
+      "Bash(git check-ignore:*)",
+      "Bash(git config:*)",
+      "Bash(git:*)"
+    ]
+  }
+}

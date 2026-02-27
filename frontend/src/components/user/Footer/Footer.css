@@ -25,6 +25,15 @@
     list-style: none;
     margin-bottom: 10px;
     cursor: pointer;
+    transition: 0.3s;
+}
+.footer-content-left li:hover, .footer-content-center li:hover, .footer-content-right li:hover,
+.footer-content-center a:hover {
+    color: #ff4c24;
+}
+.footer-content-center a {
+    text-decoration: none;
+    color: inherit;
 }
 .footer-content-center h2, .footer-content-right h2{
     color: white;

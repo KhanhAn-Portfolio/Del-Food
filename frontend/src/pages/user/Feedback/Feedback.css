@@ -89,3 +89,91 @@
     color: #444;
     line-height: 1.7;
 }
+
+.feedback-extra {
+    margin-top: 80px;
+    border-top: 1px solid #eee;
+    padding-top: 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+}
+
+.feedback-info-section h2,
+.feedback-faq h2,
+.feedback-social h2 {
+    font-size: 24px;
+    color: #2c2c2c;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.feedback-info-section p {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    color: #555;
+    line-height: 1.8;
+}
+
+.faq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.faq-item {
+    background-color: #fcfcfc;
+    border: 1px solid #f0f0f0;
+    border-radius: 12px;
+    padding: 24px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.faq-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.faq-item h3 {
+    font-size: 17px;
+    color: tomato;
+    margin-bottom: 12px;
+}
+
+.faq-item p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+}
+
+.feedback-social {
+    text-align: center;
+}
+
+.feedback-social p {
+    margin-bottom: 24px;
+    color: #666;
+}
+
+.social-icons-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.social-icons-container img {
+    width: 40px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.social-icons-container img:hover {
+    transform: scale(1.15);
+}
+
+@media (max-width: 600px) {
+    .faq-grid {
+        grid-template-columns: 1fr;
+    }
+}

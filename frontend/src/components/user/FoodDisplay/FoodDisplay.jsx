@@ -26,11 +26,11 @@ const FoodDisplay = ({ category, search, setSearch }) => {
   return (
     <div className='food-display' id='food-display'>
       <div className='food-display-header'>
-        <h2>Top Dishes near you</h2>
+        <h2>Món ăn nổi bật gần bạn</h2>
         <div className='food-search-bar'>
           <input
             type='text'
-            placeholder='Search for dishes...'
+            placeholder='Tìm kiếm món ăn...'
             value={search}
             onChange={e => setSearch(e.target.value)}
           />
@@ -41,7 +41,7 @@ const FoodDisplay = ({ category, search, setSearch }) => {
       </div>
 
       {filtered.length === 0 ? (
-        <p className='food-no-results'>No results found for "{search}"</p>
+        <p className='food-no-results'>Không tìm thấy kết quả cho "{search}"</p>
       ) : (
         <div className="food-display-list">
           {paginated.map((item, index) => (
@@ -64,7 +64,7 @@ const FoodDisplay = ({ category, search, setSearch }) => {
             onClick={() => setCurrentPage(p => p - 1)}
             disabled={currentPage === 1}
           >
-            &laquo; Prev
+            &laquo; Trước
           </button>
 
           {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
@@ -82,7 +82,7 @@ const FoodDisplay = ({ category, search, setSearch }) => {
             onClick={() => setCurrentPage(p => p + 1)}
             disabled={currentPage === totalPages}
           >
-            Next &raquo;
+            Sau &raquo;
           </button>
         </div>
       )}

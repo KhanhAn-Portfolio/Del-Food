@@ -15,12 +15,12 @@ const Cart = () => {
     <div className="cart">
       <div className="cart-items">
         <div className="cart-items-title">
-          <p>Items</p>
-          <p>Title</p>
-          <p>Price</p>
-          <p>Quantity</p>
-          <p>Total</p>
-          <p>Remove</p>
+          <p>Món ăn</p>
+          <p>Tên món</p>
+          <p>Giá</p>
+          <p>Số lượng</p>
+          <p>Thành tiền</p>
+          <p>Xóa</p>
         </div>
         <br />
         <hr />
@@ -44,24 +44,24 @@ const Cart = () => {
       </div>
       <div className="cart-bottom">
         <div className="cart-total">
-          <h2>Cart Totals</h2>
+          <h2>Tổng cộng giỏ hàng</h2>
           <div>
             <div className="cart-total-details">
-              <p>Subtotal</p>
+              <p>Tạm tính</p>
               <p>{formatVND(getTotalCartAmount())}</p>
             </div>
             <hr />
             <div className="cart-total-details">
-              <p>Delivery Fee</p>
+              <p>Phí vận chuyển</p>
               <p>{formatVND(deliveryFee)}</p>
             </div>
             <hr />
             <div className="cart-total-details">
-              <h3>Total</h3>
+              <h3>Tổng cộng</h3>
               <h3>{formatVND(getTotalCartAmount() + deliveryFee)}</h3>
             </div>
           </div>
-          <button onClick={() => navigate('/order')}>Proceed to Checkout</button>
+          <button onClick={() => navigate('/order')}>TIẾN HÀNH THANH TOÁN</button>
         </div>
       </div>
     </div>
