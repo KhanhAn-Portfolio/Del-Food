@@ -80,4 +80,5 @@ The project features comprehensive Vietnamese localization for a tailored user e
 
 ---
 
-Developed by [Your Name or Team Name]
+Developed by [An Ngoc Khanh
+]
