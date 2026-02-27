@@ -1,0 +1,21 @@
+/* Admin-scoped global styles */
+.admin-root {
+    min-height: 100vh;
+    background-color: #fcfcfc;
+}
+
+.admin-root .app-content {
+    display: flex;
+}
+
+.admin-root .flex-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.admin-root hr {
+    border: none;
+    height: 1px;
+    background-color: #a9a9a9;
+}
